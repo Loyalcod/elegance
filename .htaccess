@@ -3,15 +3,15 @@
   RewriteEngine On
   RewriteBase /
 
-  # Redirect requests with .html extension to extensionless URLs
-  RewriteCond %{THE_REQUEST} "^[A-Z]{3,}\s([^.]+)\.html[\s?]" [NC]
+  # Redirect direct requests to .html URLs to the extensionless URL
+  RewriteCond %{THE_REQUEST} \s/([^.]+?)\.html[\s?] [NC]
   RewriteRule ^ %1 [R=301,L]
 
-  # If the requested resource is not a file or directory, try serving the .html file
+  # Serve existing .html files when the extensionless URL is requested
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^ %{REQUEST_URI}.html [L]
+  RewriteRule ^([^/]+?)/?$ $1.html [L]
 </IfModule>
 
 # Prevent directory listings
