@@ -13,12 +13,13 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Deploy via SFTP
-        uses: Dylan700/sftp-upload-action@latest
+      - name: Upload Website
+        uses: wangyucode/sftp-upload-action@v3
         with:
-          server: ${{ secrets.HOST }}
+          host: ${{ secrets.HOST }}
           port: ${{ secrets.PORT }}
           username: ${{ secrets.USERNAME }}
           password: ${{ secrets.PASSWORD }}
-          uploads: |
-            ./ => /home/eleganteng/web/elegantengineering.org/public_html/
+          localDir: "."
+          remoteDir: "/home/eleganteng/web/elegantengineering.org/public_html"
+          exclude: ".git/**,.github/**,.gitignore,.DS_Store"
