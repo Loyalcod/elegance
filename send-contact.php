@@ -47,8 +47,8 @@ try {
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->SMTPAutoTLS = true;
 
-    $mail->setFrom('no-reply@eleganceenergy.com', 'Elegance Energy Solutions');
-    $mail->addAddress('info@eleganceenergy.com', 'Elegance Energy Solutions');
+    $mail->setFrom('no-reply@elegantengineering.org', 'Elegance Energy Solutions');
+    $mail->addAddress('info@elegantengineering.org', 'Elegance Energy Solutions');
     $mail->addReplyTo($email, $name);
 
     $mail->isHTML(true);
